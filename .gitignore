@@ -1,0 +1,24 @@
+# Quartus build output (recreated on every compile)
+db/
+incremental_db/
+output_files/
+simulation/
+greybox_tmp/
+qdb/
+tmp-clearbox/
+
+# Quartus per-user workspace and report files
+*.qws
+*.rpt
+*.summary
+*.smsg
+*.done
+*.jdi
+*.sld
+*.pin
+*.sof
+*.pof
+
+# Backups
+*.bak
+*~
