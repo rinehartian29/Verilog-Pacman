@@ -5,7 +5,7 @@
 #
 # Edit the pictures, keep every one exactly 15 x 15, then run:
 #     python make_sprite_rom.py
-# and copy the new sprite_rom.v into src/.  Don't change the 'sprite N' lines.
+# and copy the new sprite_rom.v into working/.  Don't change the 'sprite N' lines.
 
 sprite 0: ghost up
 ......XXX......
