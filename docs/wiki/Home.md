@@ -1,7 +1,7 @@
 # Verilog Pac-Man on the DE1-SoC
 
 **ECE 287 Digital System Design · Miami University · Fall 2026**<br>
-**Team:** _<!-- TODO: team member names -->Team member names go here_<br>
+**Team:** Ian Rinehart, Gabe Dershem<br>
 **Code:** [github.com/rinehartian29/Verilog-Pacman](https://github.com/rinehartian29/Verilog-Pacman) (final design in [`working/`](https://github.com/rinehartian29/Verilog-Pacman/tree/main/working))
 
 A Pac-Man-style maze game built entirely in Verilog hardware on a Terasic DE1-SoC FPGA board. There is no processor and no software: every pixel on the VGA monitor, every enemy decision and every point of score is produced by logic we wrote.
