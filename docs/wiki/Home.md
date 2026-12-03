@@ -373,8 +373,14 @@ We tested each version in simulation with [Verilator](https://www.veripool.org/v
 | Scared time | 6 s (last 2 s flashing) |
 | Enemy release times | 0, 2, 4, 6 s |
 | Clock | 50 MHz (single clock domain, with enables) |
-<!-- TODO: from Quartus, Compilation Report → Flow Summary -->
-| FPGA logic used | _ALMs: — of 32,070 · Registers: — · Fmax: — MHz (fill in from the Quartus compilation report)_ |
+| Logic (ALMs) | 2,523 of 32,070 (8 %) |
+| Registers | 769 |
+| Pins | 98 of 457 (21 %) |
+| Block memory | 0 bits (all ROMs and the dot map are built from logic and registers) |
+| DSP blocks | 5 of 87 (6 %), for the multiplies such as `row × 28` and the squared distances |
+| Fmax (slow 1100 mV, 85 °C model) | **52.78 MHz**, above the 50 MHz clock, so the design meets timing |
+
+The whole game uses under a tenth of the FPGA. The tightest timing path still has about 1 ns to spare at the worst-case temperature and voltage, after the fixes described in [Making it reliable on the board](#making-it-reliable-on-the-board).
 
 ### Development history
 
