@@ -37,10 +37,10 @@ A Pac-Man-style maze game built entirely in Verilog hardware on a Terasic DE1-So
 
 ## Demo video
 
-<!-- TODO: replace VIDEO_ID with the YouTube video's ID (the part after watch?v=) -->
-[![Watch the demo on YouTube](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+<!-- TODO: replace a7CH3e4OLRo with the YouTube video's ID (the part after watch?v=) -->
+[![Watch the demo on YouTube](https://img.youtube.com/vi/a7CH3e4OLRo/0.jpg)](https://www.youtube.com/watch?v=a7CH3e4OLRo)
 
-**▶ [Watch the demo on YouTube](https://www.youtube.com/watch?v=VIDEO_ID)**
+**▶ [Watch the demo on YouTube](https://www.youtube.com/watch?v=a7CH3e4OLRo)**
 
 ### On the board
 
