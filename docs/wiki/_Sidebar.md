@@ -1,0 +1,23 @@
+**[Verilog Pac-Man](Home)**
+
+- [Demo video](Home#demo-video)
+- [The problem](Home#the-problem)
+- [Background](Home#background)
+- [Design](Home#design)
+  - [Block diagram](Home#block-diagram)
+  - [VGA timing](Home#clock-and-vga-timing)
+  - [Maze and tiles](Home#the-maze-and-tiles)
+  - [Movement](Home#movement)
+  - [Game FSM](Home#game-state-machine)
+  - [Enemies](Home#enemy-behaviour)
+  - [Ghost house](Home#ghost-house-and-scared-mode)
+  - [Drawing](Home#drawing-the-screen)
+  - [Sprites](Home#sprites)
+  - [Keyboard](Home#ps2-keyboard)
+  - [Reliability](Home#making-it-reliable-on-the-board)
+  - [Extending it](Home#how-to-extend-the-design)
+- [Results](Home#results)
+- [Conclusion](Home#conclusion)
+- [Citations](Home#citations)
+
+[Source code](https://github.com/rinehartian29/Verilog-Pacman)
