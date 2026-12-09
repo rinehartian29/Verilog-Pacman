@@ -187,6 +187,33 @@ Scoring is 1 point per dot, 5 per power pellet and 10 per caught enemy, shown on
 
 **Collisions** use a simple box test: the player touches an enemy if their screen positions are less than 10 pixels apart on both axes. Touching a scared enemy catches it, and touching a normal one costs a life.
 
+#### One state register, plus flags only where they fit
+
+The overall game state is **one 3-bit register**, not a set of separate flags like `playing`, `dying` and `game_over`:
+
+```verilog
+localparam S_READY = 3'd0, S_PLAY = 3'd1, S_DYING = 3'd2, S_OVER = 3'd3, S_WIN = 3'd4;
+reg [2:0] state = S_READY;
+```
+
+**Why not flags?** With four separate flags there are 2⁴ = 16 combinations, but only 5 mean anything. Nothing would stop `playing` and `game_over` from both being 1, and every piece of logic that reads them could react differently. Each transition would have to set and clear several flags in step, so forgetting one, or a bad power-up value, could leave the game in a combination no transition expects. A single state register avoids all of this:
+
+- The game is always in **exactly one** state.
+- Every transition is **one assignment** (`state <= S_DYING;`), and all of them are in one `case` statement, so the whole game flow can be read in one place.
+- Signals that look like flags are **decoded from `state`**, not stored: `LEDR[7] = (state == S_PLAY)`, `LEDR[9] = (state == S_OVER)`, and the renderer's `game_over = (state == S_OVER)`. They can never disagree.
+
+**Where we did use flags.** Some conditions really are independent, and there flags are the better fit:
+
+| Flag | Meaning | Why a flag |
+|---|---|---|
+| `scared[3:0]` | 1 bit per enemy: scared | Catching one enemy ends only its scared mode. One `S_SCARED` state can't say "pink and cyan scared, red and orange not"; covering every mix would take 16 states |
+| `resting[3:0]` | 1 bit per enemy: resting after being caught | Independent per enemy. Not stored: it is `rest_timer != 0` |
+| `respawn`, `go_home[3:0]` | One-clock pulses | Events, not states |
+
+Scared mode is therefore a flag-based sub-state of `S_PLAY`, kept in `scared[3:0]` plus `scared_timer`. The trade-off is that the bits and the timer are separate state that must stay in step: if the timer ran out and the bits were not cleared, enemies would stay scared forever. To prevent that, `scared_next` and `timer_next` are worked out together in one block and stored on the same `frame_tick`.
+
+The rule we followed: **mutually exclusive conditions go in a state register; independent ones can be flags.**
+
 ### Enemy behaviour
 
 All four enemies are the same `enemy` module with a different `MODE` parameter. Each one picks a **target tile**, and at every tile it reaches, it looks at the open directions (never turning straight back) and picks the one whose next tile is **closest to the target**. Distance is Manhattan distance, `|Δcol| + |Δrow|`, which needs only subtractors and an adder.
